@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIC — Faqih Idea Clothing | Vendor Kaos Custom Bojonegoro</title>
+  <style>
+    :root {
+      --navy: #142B4A;
+      --navy-dark: #0D1E36;
+      --orange: #F28C28;
+      --green-wa: #16A34A;
+      --green-wa-hover: #15803D;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong { display: block; font-size: 15px; }
+    .brand-text span { display: block; font-size: 10px; color: var(--muted); letter-spacing: 0.8px; }
+
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a { text-decoration: none; color: var(--navy); font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--orange); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .hero { padding: 36px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 1px solid #FFEDD5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; color: var(--navy); margin-bottom: 14px; font-weight: 800; }
+    .hero p { font-size: 15px; color: var(--muted); margin-bottom: 22px; max-width: 540px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .btn-wa { background: var(--green-wa); color: #fff; }
+    .btn-wa:hover { background: var(--green-wa-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item small { display: block; font-size: 11px; color: var(--muted); }
+    .stat-item strong { font-size: 16px; color: var(--navy); }
+    .stat-item strong.orange { color: var(--orange); }
+
+    .hero-media {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(20, 43, 74, 0.08);
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1E3A5F, #0F233D);
+      color: #fff;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top right, rgba(242, 140, 40, 0.28), transparent 55%),
+                  linear-gradient(145deg, #1E3A5F, #0D1E36);
+    }
+
+    .poster-tag {
+      align-self: flex-start;
+      background: var(--orange);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .poster-fallback h3 { font-size: 19px; margin-bottom: 4px; }
+    .poster-fallback p { font-size: 12.5px; color: #CBD5E1; margin: 0; }
+
+    .ticker-wrap {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      margin: 18px 0 34px;
+      border-radius: 10px;
+    }
+
+    .ticker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    section { margin-bottom: 42px; }
+    .sec-label { font-size: 11px; font-weight: 800; color: var(--orange); letter-spacing: 0.8px; margin-bottom: 6px; }
+    .sec-title { font-size: clamp(22px, 3vw, 30px); color: var(--navy); margin-bottom: 8px; font-weight: 800; }
+    .sec-desc { font-size: 14px; color: var(--muted); max-width: 650px; margin-bottom: 20px; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .num-pill { display: inline-block; background: #F1F5F9; color: var(--navy); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; margin-bottom: 12px; }
+    .card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; }
+
+    .calc-result { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .res-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; border-bottom: 1px dashed var(--border); }
+    .res-row:last-of-type { border-bottom: none; }
+    .res-row strong { color: var(--navy); }
+    .res-row.highlight strong { color: var(--orange); font-size: 16px; }
+
+    .gallery-track { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+    .gallery-card { flex: 0 0 280px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; }
+    .gallery-card .media-frame { border-radius: 0; }
+    .gallery-info { padding: 14px; flex: 1; }
+    .gallery-info .slot-label { font-size: 10px; font-weight: 800; color: var(--orange); letter-spacing: 0.6px; margin-bottom: 4px; }
+    .gallery-info h4 { font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+    .gallery-info p { font-size: 12.5px; color: var(--muted); }
+
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+    .faq-item summary { font-weight: 700; color: var(--navy); font-size: 14px; cursor: pointer; }
+    .faq-item p { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+    .cta-banner { background: var(--navy); color: #fff; border-radius: 22px; padding: 40px 24px; text-align: center; margin-bottom: 36px; }
+    .cta-banner .cta-kicker { color: var(--orange); font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px; }
+    .cta-banner h2 { font-size: clamp(24px, 3.5vw, 34px); margin-bottom: 10px; }
+    .cta-banner p { color: #CBD5E1; font-size: 14.5px; max-width: 520px; margin: 0 auto 22px; }
+    .cta-banner .cta-foot { margin-top: 18px; font-size: 11px; color: #94A3B8; letter-spacing: 0.8px; }
+
+    footer { background: var(--navy-dark); color: #CBD5E1; text-align: center; padding: 18px; font-size: 12px; }
+    footer strong { color: #fff; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .calc-box, .services-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo">FIC</div>
+        <div class="brand-text">
+          <strong>FAQIH IDEA CLOTHING</strong>
+          <span>BOJONEGORO &bull; APPAREL &amp; PRINTING</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#layanan">Layanan</a>
+        <a href="#kalkulator">Harga</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot"></span>BOJONEGORO &bull; CUSTOM APPAREL &amp; PRINTING</div>
+          <h1>Produksi Kaos &amp; Apparel Komunitas yang Rapi, Tepat Waktu, dan Terukur.</h1>
+          <p><strong>FIC — FAQIH IDEA CLOTHING</strong> melayani kebutuhan cetak dan apparel untuk komunitas, organisasi, event, serta identitas perusahaan dengan pengiriman ke seluruh Indonesia.</p>
+          <div class="hero-actions">
+            <a class="btn btn-wa" href="https://wa.me/6282245800129?text=Halo%20Kak%20Vika%20FIC%2C%20saya%20mau%20konsultasi%20pesanan%20kaos%20custom." target="_blank">Konsultasi via WhatsApp &#8599;</a>
+            <a class="btn btn-navy" href="#kalkulator">Hitung Estimasi Harga</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><small>Minimal Order</small><strong>12 pcs</strong></div>
+            <div class="stat-item"><small>Harga Dasar</small><strong>Rp 90.000</strong></div>
+            <div class="stat-item"><small>Ketentuan DP</small><strong class="orange">Min. 50%</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="media-frame">
+            <img src="./hero.jpg" alt="FIC - Faqih Idea Clothing" onerror="showFallback(this, 'heroFb')" />
+            <div class="poster-fallback" id="heroFb" style="display:none;">
+              <span class="poster-tag">HERO.JPG</span>
+              <div>
+                <h3>Custom Apparel &amp; Sablon</h3>
+                <p>Kaos komunitas, organisasi, dan event dengan hasil rapi &amp; terukur.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker-wrap">
+        <div class="ticker">
+          <span>MINIMAL ORDER 12 PCS</span>
+          <span>DP WAJIB MINIMAL 50%</span>
+          <span>SABLON PLASTISOL &amp; DTF</span>
+          <span>PENGIRIMAN SELURUH INDONESIA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 LAYANAN -->
+    <section id="layanan">
+      <div class="sec-label">01 &bull; LAYANAN KAMI</div>
+      <h2 class="sec-title">Fokus Produksi Custom Apparel &amp; Cetak</h2>
+      <p class="sec-desc">Proses terarah mulai dari konsultasi desain, konfirmasi ukuran, produksi, hingga pengiriman ke seluruh Indonesia.</p>
+      <div class="services-grid">
+        <div class="card"><span class="num-pill">01</span><h3>Kaos Komunitas &amp; Event</h3><p>Cocok untuk gathering, panitia kegiatan, komunitas hobi, dan seragam acara.</p></div>
+        <div class="card"><span class="num-pill">02</span><h3>Organisasi &amp; Instansi</h3><p>Pengerjaan rapi sesuai deadline kegiatan dengan rincian ukuran yang jelas.</p></div>
+        <div class="card"><span class="num-pill">03</span><h3>Sablon Plastisol &amp; DTF</h3><p>Hasil cetak tajam, awet, dan nyaman dipakai harian.</p></div>
+      </div>
+    </section>
+
+    <!-- 02 KALKULATOR HARGA -->
+    <section id="kalkulator">
+      <div class="sec-label">02 &bull; KALKULATOR HARGA</div>
+      <h2 class="sec-title">Estimasi Cepat Pesanan Anda</h2>
+      <p class="sec-desc">Minimal pemesanan 12 pcs dengan DP wajib minimal 50%.</p>
+      <div class="calc-box">
+        <div>
+          <div class="form-group">
+            <label for="modelKaos">Model Kaos</label>
+            <select id="modelKaos" onchange="hitungHarga()">
+              <option value="90000">Lengan Pendek Dewasa (Rp 90.000/pcs)</option>
+              <option value="95000">Lengan Panjang Dewasa (Rp 95.000/pcs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qtyKaos">Jumlah Pesanan (Minimal 12 pcs)</label>
+            <input type="number" id="qtyKaos" min="12" value="12" oninput="hitungHarga()" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="res-row"><span>Total Estimasi</span><strong id="resTotal">Rp 1.080.000</strong></div>
+          <div class="res-row highlight"><span>DP Wajib (Min. 50%)</span><strong id="resDp">Rp 540.000</strong></div>
+          <div class="res-row"><span>Sisa Pelunasan</span><strong id="resSisa">Rp 540.000</strong></div>
+          <div style="margin-top:14px;">
+            <a id="waCalcBtn" class="btn btn-wa" style="width:100%;" href="#" target="_blank">Kirim Estimasi ke WhatsApp &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 GALERI -->
+    <section id="galeri">
+      <div class="sec-label">03 &bull; GALERI PRODUKSI</div>
+      <h2 class="sec-title">Dokumentasi &amp; Referensi Hasil Kerja</h2>
+      <p class="sec-desc">Geser ke samping untuk melihat berbagai contoh pengerjaan kaos custom dan sablon FIC.</p>
+      <div class="gallery-track" id="galleryTrack"></div>
+    </section>
+
+    <!-- 04 FAQ -->
+    <section id="faq">
+      <div class="sec-label">04 &bull; PERTANYAAN UMUM</div>
+      <h2 class="sec-title">Informasi Singkat Pemesanan</h2>
+      <details class="faq-item"><summary>Berapa minimal order dan harga dasarnya?</summary><p>Minimal order 12 pcs dengan harga dasar mulai Rp 90.000/pcs.</p></details>
+      <details class="faq-item"><summary>Bagaimana ketentuan DP &amp; pelunasan?</summary><p>Wajib DP minimal 50% di awal; sisa dilunasi sebelum pengiriman.</p></details>
+      <details class="faq-item"><summary>Apakah melayani pengiriman ke luar Bojonegoro?</summary><p>Ya, pengiriman ke seluruh Indonesia.</p></details>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+      <div class="cta-kicker">&mdash; LET'S START A PROJECT &mdash;</div>
+      <h2>Ready to bring your idea to life?</h2>
+      <p>Ceritakan kebutuhan apparel komunitas, organisasi, atau perusahaan Anda kepada FIC.</p>
+      <a class="btn btn-wa" href="https://wa.me/6282245800129?text=Halo%20Kak%20Vika%20FIC%2C%20saya%20siap%20order%20kaos%20custom." target="_blank">Mulai Konsultasi WhatsApp &#8599;</a>
+      <div class="cta-foot">FAQIH IDEA CLOTHING &bull; BOJONEGORO, JAWA TIMUR</div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>FIC — FAQIH IDEA CLOTHING</strong> &bull; Bojonegoro, Jawa Timur<br />
+    Minimal Order 12 Pcs &bull; DP Wajib Minimal 50% &bull; WA: +6282245800129
+  </footer>
+
+  <script>
+    const slots = [
+      { id: "foto1", file: "./foto1.jpg", tag: "FOTO1.JPG", title: "Kaos Komunitas", desc: "Sablon plastisol & DTF rapi" },
+      { id: "foto2", file: "./foto2.jpg", tag: "FOTO2.JPG", title: "Heat Press & QC", desc: "Pengecekan hasil sebelum kirim" },
+      { id: "foto3", file: "./foto3.jpg", tag: "FOTO3.JPG", title: "Detail Sablon", desc: "Warna solid & awet dicuci" },
+      { id: "foto4", file: "./foto4.jpg", tag: "FOTO4.JPG", title: "Identitas FIC", desc: "Produksi Bojonegoro" },
+      { id: "foto5", file: "./foto5.jpg", tag: "FOTO5.JPG", title: "Pesanan Event", desc: "Ukuran lengkap sesuai data" },
+      { id: "foto6", file: "./foto6.jpg", tag: "FOTO6.JPG", title: "Seragam Organisasi", desc: "Konsisten per batch" },
+      { id: "foto7", file: "./foto7.jpg", tag: "FOTO7.JPG", title: "Siap Kirim", desc: "Pengiriman seluruh Indonesia" }
+    ];
+
+    function formatRupiah(n) { return "Rp " + n.toLocaleString("id-ID"); }
+
+    function hitungHarga() {
+      const harga = parseInt(document.getElementById("modelKaos").value, 10) || 90000;
+      const qty = Math.max(12, parseInt(document.getElementById("qtyKaos").value, 10) || 12);
+      const total = harga * qty;
+      const dp = Math.round(total * 0.5);
+      document.getElementById("resTotal").textContent = formatRupiah(total);
+      document.getElementById("resDp").textContent = formatRupiah(dp);
+      document.getElementById("resSisa").textContent = formatRupiah(total - dp);
+      const modelText = harga === 95000 ? "Lengan Panjang" : "Lengan Pendek";
+      const msg = `Halo Kak Vika FIC, saya mau pesan ${qty} pcs (${modelText}). Estimasi Total: ${formatRupiah(total)}, DP 50%: ${formatRupiah(dp)}.`;
+      document.getElementById("waCalcBtn").href = "https://wa.me/6282245800129?text=" + encodeURIComponent(msg);
+    }
+
+    function showFallback(imgEl, fbId) {
+      imgEl.style.display = "none";
+      const fb = document.getElementById(fbId);
+      if (fb) fb.style.display = "flex";
+    }
+
+    function renderGallery() {
+      const track = document.getElementById("galleryTrack");
+      track.innerHTML = slots.map((s) => `
+        <div class="gallery-card">
+          <div class="media-frame">
+            <img src="${s.file}" alt="${s.title}" onerror="showFallback(this, 'fb_${s.id}')" />
+            <div class="poster-fallback" id="fb_${s.id}" style="display:none;">
+              <span class="poster-tag">${s.tag}</span>
+              <div>
+                <h3>${s.title}</h3>
+                <p>${s.desc}</p>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-info">
+            <div class="slot-label">${s.tag}</div>
+            <h4>${s.title}</h4>
+            <p>${s.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    hitungHarga();
+    renderGallery();
+  </script>
+</body>
+</html>
